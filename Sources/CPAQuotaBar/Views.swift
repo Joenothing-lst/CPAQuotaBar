@@ -902,7 +902,7 @@ struct GlassIconButtonStyle: ButtonStyle {
             .frame(width: 30, height: 30)
             .contentShape(Circle())
             .foregroundStyle(.primary)
-            .quotaGlass(cornerRadius: 99, tint: configuration.isPressed ? AppPalette.aqua.opacity(0.12) : .clear, interactive: true)
+            .quotaGlass(cornerRadius: 99, tint: configuration.isPressed ? AppPalette.aqua.opacity(0.12) : .clear)
             .scaleEffect(configuration.isPressed ? 0.94 : 1)
     }
 }
@@ -953,9 +953,9 @@ private struct ConcentricSpinner: View {
 }
 
 extension View {
-    func quotaGlass(cornerRadius: CGFloat, tint: Color, interactive: Bool = false) -> some View {
+    func quotaGlass(cornerRadius: CGFloat, tint: Color) -> some View {
         glassEffect(
-            .regular.tint(tint).interactive(interactive),
+            .regular.tint(tint),
             in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         )
     }

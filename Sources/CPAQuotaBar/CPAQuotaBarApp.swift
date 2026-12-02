@@ -153,6 +153,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         popover.animates = false
         popover.delegate = self
         popover.contentSize = NSSize(width: 430, height: 335)
+    }
+
+    private func attachPopoverContentIfNeeded() {
+        guard popover.contentViewController == nil else { return }
         popover.contentViewController = NSHostingController(
             rootView: RootView(model: model) { [weak self] height in
                 self?.resizePopover(to: height)
@@ -172,6 +176,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             anchorWindow.orderBack(nil)
 
             guard let anchorView = anchorWindow.contentView else { return }
+            attachPopoverContentIfNeeded()
             popover.show(relativeTo: anchorView.bounds, of: anchorView, preferredEdge: .minY)
             if let window = popover.contentViewController?.view.window {
                 window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
@@ -271,5 +276,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         stopEventMonitoring()
         anchorWindow.orderOut(nil)
         model.setPanelVisible(false)
+        DispatchQueue.main.async { [weak self] in
+            guard let self, !self.popover.isShown else { return }
+            self.popover.contentViewController = nil
+        }
     }
 }

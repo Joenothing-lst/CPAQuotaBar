@@ -224,7 +224,7 @@ struct SettingsView: View {
                     .font(.system(.caption, design: .monospaced))
                     .frame(height: 82)
                     .padding(6)
-                    .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             }
         }
     }
